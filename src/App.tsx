@@ -6,7 +6,11 @@ import { LangContext, Magnetic, Reveal, SectionHead, SplitWords, Tag, ease, init
 import Network from './components/Network'
 import Sequencer from './components/Sequencer'
 
-const STACK = ['TypeScript', 'React', 'Next.js', 'SQL', 'Java', 'Node.js', 'WebSockets', 'Tailwind CSS', 'Adobe Suite']
+// [name, Simple Icons slug]; Adobe has no Simple Icons logo, so it's left out of the band.
+const STACK = [
+  ['TypeScript', 'typescript'], ['React', 'react'], ['Next.js', 'nextdotjs'], ['MySQL', 'mysql'], ['Java', 'openjdk'],
+  ['Node.js', 'nodedotjs'], ['Socket.io', 'socketdotio'], ['Tailwind CSS', 'tailwindcss'],
+]
 
 export default function App() {
   const [lang, setLangState] = useState<Lang>(initialLang)
@@ -243,9 +247,13 @@ function Marquee() {
   return (
     <div aria-hidden className="invert-band mt-24 sm:mt-32 py-5 overflow-hidden">
       <div className="flex w-max animate-marquee display text-[clamp(32px,4.5vw,56px)] leading-none">
-        {[...STACK, ...STACK].map((s, i) => (
+        {[...STACK, ...STACK].map(([name, slug], i) => (
           <span key={i} className="flex items-center">
-            <span className="px-7">{s}</span>
+            <span
+              title={name}
+              className="mx-7 block size-[1em] bg-current"
+              style={{ mask: `url(https://cdn.simpleicons.org/${slug}) center / contain no-repeat` }}
+            />
             <span className="size-3 bg-accent" />
           </span>
         ))}
@@ -553,7 +561,7 @@ function Contact() {
 }
 
 function Footer() {
-  const t = useT().footer
+  const { footer: t, imprint } = useT()
   const time = useClock()
   return (
     <footer className="invert-band">
@@ -564,6 +572,19 @@ function Footer() {
         </span>
         <span className="text-muted">{t.built}</span>
       </div>
+      <details className="wrap pb-6">
+        <summary className="cursor-pointer w-fit font-mono text-[12px] uppercase tracking-[0.06em] text-muted hover:text-current">
+          {imprint.label}
+        </summary>
+        <dl className="mt-4 max-w-[640px] divide-y divide-current/15 text-[14px]">
+          {imprint.rows.map(([k, v]) => (
+            <div key={k} className="grid grid-cols-[130px_1fr] gap-3 py-2">
+              <dt className="font-mono text-[12px] uppercase tracking-[0.06em] text-muted pt-0.5">{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     </footer>
   )
 }

@@ -119,6 +119,16 @@ const de = {
     text: 'Ich suche ein Praktikum im Bereich Software Engineering für Sommer 2027 und freue mich über jede Nachricht.',
   },
   footer: { local: 'Ortszeit Linz', built: 'Gebaut mit React, TypeScript und Motion' },
+  imprint: {
+    label: 'Impressum',
+    rows: [
+      ['Offenlegung', 'gemäß § 25 MedienG'],
+      ['Medieninhaber', 'Finn Eser, Linz, Österreich'],
+      ['Kontakt', 'finn.eser@icloud.com'],
+      ['Blattlinie', 'Persönliche Website zur Vorstellung meiner Person, Ausbildung und Projekte.'],
+      ['Links', 'Für Inhalte verlinkter externer Seiten sind ausschließlich deren Betreiber verantwortlich.'],
+    ],
+  },
 }
 
 export type Content = typeof de
@@ -243,6 +253,16 @@ const en: Content = {
     text: "I'm looking for a software engineering internship for summer 2027 and would be happy to hear from you.",
   },
   footer: { local: 'Local time Linz', built: 'Built with React, TypeScript and Motion' },
+  imprint: {
+    label: 'Imprint',
+    rows: [
+      ['Disclosure', 'pursuant to § 25 MedienG (Austria)'],
+      ['Owner', 'Finn Eser, Linz, Austria'],
+      ['Contact', 'finn.eser@icloud.com'],
+      ['Purpose', 'Personal website presenting myself, my education and my projects.'],
+      ['Links', 'The operators of linked external sites are solely responsible for their content.'],
+    ],
+  },
 }
 
 export const content = { de, en }
