@@ -9,4 +9,4 @@ npm run build    # -> dist/
 ```
 
 Texte (Deutsch & Englisch) liegen gesammelt in `src/content.ts`.
-Deployment: GitHub Actions baut bei jedem Push auf `main` und veröffentlicht auf GitHub Pages (sobald das Repo öffentlich ist).
+Deployment: GitHub Actions baut bei jedem Push auf `main` und veröffentlicht auf GitHub Pages.
