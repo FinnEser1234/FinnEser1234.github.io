@@ -95,12 +95,12 @@ export default function Sequencer() {
   const toggle = (r: number, c: number) => setGrid((g) => g.map((row, i) => (i === r ? row.map((v, j) => (j === c ? !v : v)) : row)))
 
   return (
-    <div className="rounded-2xl border border-line bg-ink p-4 sm:p-5">
+    <div className="border border-line-2 bg-surface p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3 mb-4">
-        <span className="font-mono text-[11px] text-mute uppercase tracking-wider">{t.try}</span>
+        <span className="font-mono text-[12px] text-muted uppercase tracking-wider">{t.try}</span>
         <button
           onClick={() => setPlaying((p) => !p)}
-          className="shrink-0 font-mono text-xs flex items-center gap-2 rounded-full px-4 py-2 bg-acid text-ink hover:bg-paper transition-colors"
+          className="shrink-0 font-mono text-xs flex items-center gap-2 px-4 py-2 bg-accent text-accent-fg hover:bg-fg hover:text-surface transition-colors"
           aria-pressed={playing}
         >
           <span aria-hidden>{playing ? '■' : '▶'}</span>
@@ -111,7 +111,7 @@ export default function Sequencer() {
       <div className="grid gap-1.5" role="grid">
         {grid.map((row, r) => (
           <div key={r} className="grid grid-cols-[44px_repeat(16,1fr)] gap-1 items-center" role="row">
-            <span className="font-mono text-[10px] text-mute">{ROWS[r]}</span>
+            <span className="font-mono text-[11px] text-muted">{ROWS[r]}</span>
             {row.map((on, c) => (
               <button
                 key={c}
@@ -120,9 +120,9 @@ export default function Sequencer() {
                 aria-pressed={on}
                 onClick={() => toggle(r, c)}
                 className={[
-                  'aspect-square rounded-[4px] transition-all duration-100',
+                  'aspect-square transition-all duration-100',
                   c % 4 === 0 ? 'ring-1 ring-inset ring-line-2' : '',
-                  on ? (step === c ? 'bg-paper scale-110' : 'bg-acid') : step === c ? 'bg-line-2' : 'bg-line hover:bg-line-2',
+                  on ? (step === c ? 'bg-fg scale-110' : 'bg-accent') : step === c ? 'bg-line-2' : 'bg-line hover:bg-line-2',
                 ].join(' ')}
               />
             ))}

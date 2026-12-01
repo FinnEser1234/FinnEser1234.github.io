@@ -49,6 +49,9 @@ export default function Network() {
     }
 
     const draw = (time: number) => {
+      const cs = getComputedStyle(canvas)
+      const C = (n: string) => cs.getPropertyValue(`--color-${n}`).trim()
+      const fg = C('fg'), muted = C('muted'), accent = C('accent'), surface = C('surface'), line2 = C('line-2')
       ctx.clearRect(0, 0, w, h)
       const P = NODES.map((_, i) => pos(i, time))
 
@@ -66,8 +69,8 @@ export default function Network() {
         ctx.beginPath()
         ctx.moveTo(a.x, a.y)
         ctx.lineTo(b.x, b.y)
-        ctx.strokeStyle = active(e) ? 'rgba(200,255,46,.55)' : 'rgba(237,237,234,.10)'
-        ctx.lineWidth = active(e) ? 1.4 : 1
+        ctx.strokeStyle = active(e) ? accent : line2
+        ctx.lineWidth = active(e) ? 1.6 : 1
         ctx.setLineDash(active(e) ? [] : [3, 5])
         ctx.stroke()
       })
@@ -79,34 +82,30 @@ export default function Network() {
         const a = P[p.dir === 1 ? e[0] : e[1]], b = P[p.dir === 1 ? e[1] : e[0]]
         const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t
         ctx.beginPath()
-        ctx.arc(x, y, 2.2, 0, Math.PI * 2)
-        ctx.fillStyle = '#c8ff2e'
-        ctx.shadowColor = '#c8ff2e'
-        ctx.shadowBlur = 10
-        ctx.fill()
-        ctx.shadowBlur = 0
+        ctx.fillStyle = accent
+        ctx.fillRect(x - 2.5, y - 2.5, 5, 5)
       })
 
       // nodes + labels
-      ctx.font = '500 11px "Geist Mono Variable", ui-monospace, monospace'
+      ctx.font = '500 12px "Geist Mono Variable", ui-monospace, monospace'
       ctx.textBaseline = 'middle'
       P.forEach((p, i) => {
         const on = i === hover || (hover !== -1 && EDGES.some((e) => active(e) && (e[0] === i || e[1] === i)))
         const label = NODES[i].id
         const tw = ctx.measureText(label).width
-        const bw = tw + 26, bh = 26
+        const bw = tw + 28, bh = 28
         ctx.beginPath()
-        ctx.roundRect(p.x - bw / 2, p.y - bh / 2, bw, bh, 7)
-        ctx.fillStyle = on ? '#16170f' : '#0f0f11'
+        ctx.rect(p.x - bw / 2, p.y - bh / 2, bw, bh)
+        ctx.fillStyle = on ? fg : surface
         ctx.fill()
-        ctx.strokeStyle = on ? 'rgba(200,255,46,.8)' : 'rgba(237,237,234,.16)'
+        ctx.strokeStyle = on ? fg : muted
         ctx.stroke()
         ctx.beginPath()
-        ctx.arc(p.x - bw / 2 + 10, p.y, 2.5, 0, Math.PI * 2)
-        ctx.fillStyle = on ? '#c8ff2e' : 'rgba(237,237,234,.35)'
+        ctx.rect(p.x - bw / 2 + 8, p.y - 2.5, 5, 5)
+        ctx.fillStyle = on ? accent : muted
         ctx.fill()
-        ctx.fillStyle = on ? '#ededea' : 'rgba(237,237,234,.6)'
-        ctx.fillText(label, p.x - bw / 2 + 18, p.y + 0.5)
+        ctx.fillStyle = on ? surface : fg
+        ctx.fillText(label, p.x - bw / 2 + 19, p.y + 0.5)
       })
     }
 
